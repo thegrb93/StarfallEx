@@ -27,7 +27,7 @@ local bassSound = {
 				-- Sounds falls off with dist^2. Unfortunately, we still have to do the square root inbetween.
 				fadeMult = ((self.fadeMax - math_sqrt(distSqr)) / (self.fadeMax - self.fadeMin)) ^ 2
 			end
-		
+
 			if self.fadeMult ~= fadeMult then
 				self.fadeMult = fadeMult
 				self.sound:SetVolume(self.targetVolume * fadeMult)
@@ -382,9 +382,10 @@ end
 
 --- Perform fast Fourier transform algorithm to compute the DFT of the sound.
 -- @param number n Number of consecutive audio samples, between 0 and 7. Depending on this parameter you will get 256*2^n samples.
+-- @param table? outArray A optional table for storing the DFT magnitudes.
 -- @return table Table containing DFT magnitudes, each between 0 and 1.
-function bass_methods:getFFT(n)
-	local arr = {}
+function bass_methods:getFFT(n, outArray)
+	local arr = outArray or {}
 	getsnd(self):FFT(arr, n)
 	return arr
 end
