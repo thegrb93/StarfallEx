@@ -385,9 +385,9 @@ end
 -- @param table? outArray A optional table for storing the DFT magnitudes.
 -- @return table Table containing DFT magnitudes, each between 0 and 1.
 function bass_methods:getFFT(n, outArray)
-	local arr = outArray or {}
-	getsnd(self):FFT(arr, n)
-	return arr
+	outArray = outArray or {}
+	getsnd(self):FFT(outArray, n)
+	return outArray
 end
 
 --- Returns whether the audio stream is block streamed or not.
