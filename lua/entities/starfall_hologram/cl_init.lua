@@ -115,7 +115,7 @@ function ENT:UpdateRenderBounds()
 		if custom_mesh and custom_mesh.mins then
 			mins, maxs = custom_mesh.mins, custom_mesh.maxs
 		else
-			mins, maxs = self:GetModelBounds()
+			mins, maxs = self:GetModelRenderBounds()
 		end
 		if mins then
 			local scale = self:GetScale()
