@@ -184,12 +184,12 @@ if SERVER then
 
 	net.Receive("starfall_error", function(_, ply)
 		local chip = Entity(net.ReadUInt(16))
-		if not IsValid(chip) then return end
-		if not chip.ErroredPlayers or chip.ErroredPlayers[ply] then return end
-		chip.ErroredPlayers[ply] = true
+		local chiptbl = chip:GetTable()
+		if not chiptbl or not chiptbl.sfdata or not chiptbl.ErroredPlayers or chiptbl.ErroredPlayers[ply] then return end
+		chiptbl.ErroredPlayers[ply] = true
 
 		local message, traceback, should_notify = net.ReadString(), net.ReadString(), net.ReadBool()
-		hook.Run("StarfallError", chip, chip.owner, ply, chip.sfdata.mainfile, message, traceback, should_notify)
+		hook.Run("StarfallError", chip, chiptbl.owner, ply, chiptbl.sfdata.mainfile, message, traceback, should_notify)
 		SF.SendError(chip, message, traceback, ply, should_notify)
 	end)
 
