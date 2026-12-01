@@ -102,10 +102,10 @@ function ENT:OnScaleChanged(name, old, scale)
 		self:EnableMatrix("RenderMultiply", scalematrix)
 	end
 	self:SetupBones()
-	self:UpdateRenderBounds()
+	self:UpdateRenderBounds(scale) --GetScale() doesn't work until this function exits
 end
 
-function ENT:UpdateRenderBounds()
+function ENT:UpdateRenderBounds(scale)
 	local userbounds = self.sf_userrenderbounds
 	if userbounds then
 		self:SetRenderBounds(userbounds[1], userbounds[2])
@@ -118,7 +118,6 @@ function ENT:UpdateRenderBounds()
 			mins, maxs = self:GetModelRenderBounds()
 		end
 		if mins then
-			local scale = self:GetScale()
 			self:SetRenderBounds(mins * scale, maxs * scale)
 		end
 	end
@@ -164,7 +163,7 @@ function ENT:GetRenderMesh()
 			return { Mesh = custom_mesh.mesh, Material = ent_tbl.Material--[[, Matrix = self.HoloMatrix]] }
 		else
 			ent_tbl.custom_mesh = nil
-			ent_tbl.UpdateRenderBounds(self)
+			ent_tbl.UpdateRenderBounds(self, ent_tbl.GetScale(self))
 		end
 	end
 end
@@ -206,7 +205,7 @@ hook.Add("NetworkEntityCreated", "starfall_hologram_rescale", function(holo)
 		if holo.HoloMatrix then
 			holo:EnableMatrix("RenderMultiply", holo.HoloMatrix)
 		end
-		holo:UpdateRenderBounds()
+		holo:UpdateRenderBounds(holo:GetScale())
 	end
 end)
 
