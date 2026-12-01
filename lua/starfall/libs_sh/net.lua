@@ -297,7 +297,7 @@ net_library.abort = net_reset
 --- Writes an object to a net message automatically typing it
 -- @shared
 -- @param any v The object to write
--- @return Returns the size of the data in bytes
+-- @return number Returns the size of the data in bytes
 function net_library.writeType(v)
 	if not netStarted then SF.Throw("net message not started", 2) end
 
@@ -318,7 +318,7 @@ end
 --- Writes a table to a net message automatically typing it.
 -- @shared
 -- @param table t The table to write
--- @return Returns the size of the data in bytes
+-- @return number Returns the size of the data in bytes
 function net_library.writeTable(t)
 	if not netStarted then SF.Throw("net message not started", 2) end
 	checkluatype(t, TYPE_TABLE)
