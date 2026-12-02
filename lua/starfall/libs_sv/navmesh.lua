@@ -563,6 +563,17 @@ return function(instance)
 		return lnavunwrap(self):GetTotalCost()
 	end
 
+	--- Returns all CNavAreas that are visible from this CNavArea.
+	-- @name navarea_methods.getVisibleAreas
+	-- @return table areas A sequential table containing all CNavAreas that are visible from this CNavArea.
+	function lnavarea_methods:getVisibleAreas()
+		local out = {}
+		for k, area in ipairs( lnavunwrap(self):GetVisibleAreas() ) do
+			out[k] = lnavwrap(area)
+		end
+		return out
+	end
+
 	--- Returns the elevation of this Nav Area at the given position.
 	-- @name navarea_methods.getZ
 	-- @param Vector pos The position to get the elevation from, the z value from this position is ignored and only the X and Y values are used to this task.
