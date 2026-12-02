@@ -118,6 +118,7 @@ function ENT:UpdateRenderBounds(scale)
 			mins, maxs = self:GetModelRenderBounds()
 		end
 		if mins then
+			if scale == nil then scale = self:GetScale() end
 			self:SetRenderBounds(mins * scale, maxs * scale)
 		end
 	end
@@ -163,7 +164,7 @@ function ENT:GetRenderMesh()
 			return { Mesh = custom_mesh.mesh, Material = ent_tbl.Material--[[, Matrix = self.HoloMatrix]] }
 		else
 			ent_tbl.custom_mesh = nil
-			ent_tbl.UpdateRenderBounds(self, ent_tbl.GetScale(self))
+			ent_tbl.UpdateRenderBounds(self)
 		end
 	end
 end
@@ -205,7 +206,7 @@ hook.Add("NetworkEntityCreated", "starfall_hologram_rescale", function(holo)
 		if holo.HoloMatrix then
 			holo:EnableMatrix("RenderMultiply", holo.HoloMatrix)
 		end
-		holo:UpdateRenderBounds(holo:GetScale())
+		holo:UpdateRenderBounds()
 	end
 end)
 
