@@ -88,7 +88,7 @@ ent_meta.GetEntity = ent_meta.Unwrap -- Backwards compat
 -- @return string String representation of the entity
 function ent_meta:__tostring()
 	local ent = ent_meta.sf2sensitive[self]
-	return Ent_IsValid(ent) and tostring(ent) or "(null entity)"
+	return (Ent_IsValid(ent) or Ent_IsWorld(ent)) and tostring(ent) or "(null entity)"
 end
 
 -- ------------------------- Methods ------------------------- --
