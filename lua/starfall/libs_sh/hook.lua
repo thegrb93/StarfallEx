@@ -558,8 +558,10 @@ add("EntityFireBullets", nil, function(instance, ent, data)
 	return true, { instance.WrapObject(ent), SF.StructWrapper(instance, data, "Bullet") }
 end, function(instance, ret, ent, data)
 	if ret[1] and isfunction(ret[2]) then
+		local originalCallback = data.Callback
 		data.Callback = function(attacker, tr, dmginfo)
 			instance:runFunction(ret[2], instance.WrapObject(attacker), SF.StructWrapper(instance, tr, "TraceResult"))
+			if originalCallback then return originalCallback(attacker, tr, dmginfo) end
 		end
 		return true
 	end

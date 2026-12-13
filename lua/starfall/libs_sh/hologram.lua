@@ -558,6 +558,7 @@ function hologram_methods:remove()
 	if CLIENT and instance.data.render.isRendering then SF.Throw("Cannot remove while in rendering hook!", 2) end
 	local holo = unwrap(self)
 	checkpermission(instance, holo, "hologram.create")
+	checkpermission(instance, holo, "hologram.modify")
 
 	entList:remove(holo)
 end
