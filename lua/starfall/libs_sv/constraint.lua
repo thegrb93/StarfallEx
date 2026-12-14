@@ -57,7 +57,6 @@ function constr_meta:__tostring()
 end
 
 local function check_constr_perms(ent, perm)
-	perm = perm or "entities.remove"
 	if ent.Ent1 and not IsWorld(ent.Ent1) then checkpermission(instance, ent.Ent1, perm, 3) end
 	if ent.Ent2 and not IsWorld(ent.Ent2) then checkpermission(instance, ent.Ent2, perm, 3) end
 	if ent.Ent3 and not IsWorld(ent.Ent3) then checkpermission(instance, ent.Ent3, perm, 3) end
@@ -68,7 +67,7 @@ end
 -- @server
 function constr_methods:remove()
 	local ent = cunwrap(self)
-	check_constr_perms(ent)
+	check_constr_perms(ent, "entities.remove")
 	entList:remove(ent)
 end
 
