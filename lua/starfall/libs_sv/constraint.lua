@@ -56,18 +56,18 @@ function constr_meta:__tostring()
 	else return tostring(ent) end
 end
 
-local function check_constr_perms(ent)
-	if ent.Ent1 and not IsWorld(ent.Ent1) then checkpermission(instance, ent.Ent1, "entities.remove", 3) end
-	if ent.Ent2 and not IsWorld(ent.Ent2) then checkpermission(instance, ent.Ent2, "entities.remove", 3) end
-	if ent.Ent3 and not IsWorld(ent.Ent3) then checkpermission(instance, ent.Ent3, "entities.remove", 3) end
-	if ent.Ent4 and not IsWorld(ent.Ent4) then checkpermission(instance, ent.Ent4, "entities.remove", 3) end
+local function check_constr_perms(ent, perm)
+	if ent.Ent1 and not IsWorld(ent.Ent1) then checkpermission(instance, ent.Ent1, perm, 3) end
+	if ent.Ent2 and not IsWorld(ent.Ent2) then checkpermission(instance, ent.Ent2, perm, 3) end
+	if ent.Ent3 and not IsWorld(ent.Ent3) then checkpermission(instance, ent.Ent3, perm, 3) end
+	if ent.Ent4 and not IsWorld(ent.Ent4) then checkpermission(instance, ent.Ent4, perm, 3) end
 end
 
 --- Removes the constraint
 -- @server
 function constr_methods:remove()
 	local ent = cunwrap(self)
-	check_constr_perms(ent)
+	check_constr_perms(ent, "entities.remove")
 	entList:remove(ent)
 end
 
@@ -95,10 +95,12 @@ end
 -- @param boolean? allowDupe Set to true to re-enable duplicating (default false)
 -- @server
 function constr_methods:doNotDuplicate(allowDupe)
+	local ent = cunwrap(self)
+	check_constr_perms(ent, "entities.doNotDuplicate")
 	if allowDupe then
-		cunwrap(self).DoNotDuplicate = nil
+		ent.DoNotDuplicate = nil
 	else
-		cunwrap(self).DoNotDuplicate = true
+		ent.DoNotDuplicate = true
 	end
 end
 

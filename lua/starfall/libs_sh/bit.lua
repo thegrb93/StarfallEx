@@ -179,6 +179,9 @@ end
 --- Sets the endianness of the string stream
 -- @param string endian The endianness of number types. "big" or "little" (default "little")
 function ss_methods:setEndian(endian)
+	local meta = debug.getmetatable(self)
+	if meta ~= ss_meta and meta ~= ss_meta_big then error("Invalid StringStream", 2) end
+
 	if endian == "little" then
 		debug.setmetatable(self, ss_meta)
 	elseif endian == "big" then
