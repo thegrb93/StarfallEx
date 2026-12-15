@@ -814,12 +814,13 @@ ents_methods.getComponentName = wire_library.getComponentName
 function wire_library.setComponentName(ent, name)
 	ent = eunwrap(ent)
 	checkpermission(instance, ent, "wire.setComponentName")
-	ent:SetNW2String("WireName", name or false)
-
-	if name then
+	
+	if name then 
 		checkluatype(name, TYPE_STRING)
+		ent:SetNW2String("WireName", name)
 		duplicator.StoreEntityModifier(ent, "WireName", {name = name})
 	else
+		ent:SetNW2String("WireName", nil)
 		duplicator.ClearEntityModifier(ent, "WireName")
 	end
 end
