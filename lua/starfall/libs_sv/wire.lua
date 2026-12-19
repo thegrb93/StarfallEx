@@ -15,6 +15,7 @@ registerprivilege("wire.trigger", "Direct Trigger", "Allows the user to directly
 registerprivilege("wire.read", "Direct Read", "Allows the user to directly read inputs", { entities = {} })
 registerprivilege("wire.getInputs", "Get Inputs", "Allows the user to get Inputs of an entity")
 registerprivilege("wire.getOutputs", "Get Outputs", "Allows the user to get Outputs of an entity")
+registerprivilege("wire.setComponentName", "Edit Component Name", "Allows the user to set the component name of an entity", { entities = { default = 1 } })
 
 --- Wire library. Handles wire inputs/outputs, wirelinks, etc.
 -- @name wire
@@ -792,6 +793,48 @@ function wire_library.readCell(ent, index)
 	checkpermission(instance, ent, "wire.read")
 	return readCell(ent, index)
 end
+
+--- Gets the component name of an entity
+-- @param Entity ent Entity to get the component name of
+-- @return string Component name or false
+function wire_library.getComponentName(ent)
+	ent = eunwrap(ent)
+	if not ent.IsWire then instance:throw("Not a wire entity!", 2) end 
+	
+	return ent:GetNW2String("WireName", false)
+end
+
+--- Gets the component name of an entity
+-- @class function
+-- @param Entity ent Entity to get the component name of
+-- @return string Component name or false
+ents_methods.getComponentName = wire_library.getComponentName
+
+--- Sets the component name of an entity
+-- @param Entity ent Entity to set the component name of
+-- @param String the name or nil
+function wire_library.setComponentName(ent, name)
+	ent = eunwrap(ent)
+	if not ent.IsWire then instance:throw("Not a wire entity!", 2) end
+	checkpermission(instance, ent, "wire.setComponentName")
+	
+	if name then 
+		checkluatype(name, TYPE_STRING)
+		if #name > 256 then name = name:sub(1,256) end
+
+		ent:SetNW2String("WireName", name)
+		duplicator.StoreEntityModifier(ent, "WireName", {name = name})
+	else
+		ent:SetNW2String("WireName", nil)
+		duplicator.ClearEntityModifier(ent, "WireName")
+	end
+end
+
+--- Sets the component name of an entity
+-- @class function
+-- @param Entity ent Entity to set the component name of
+-- @param String the name or nil
+ents_methods.setComponentName = wire_library.setComponentName
 
 --- Returns an entities wirelink
 -- @class function
