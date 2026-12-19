@@ -30,6 +30,7 @@ C:\path\to\Steam\steamapps\common\GarrysMod\garrysmod\addons
 - [`Discord Server`](https://discord.gg/yFBU8PU)
 - [`Documentation`](http://thegrb93.github.io/StarfallEx)
 - [`Examples`](https://github.com/thegrb93/StarfallEx/tree/master/lua/starfall/examples)
+- [`MCP Server`](https://github.com/awsifying/StarfallEx-MCP-Server)
 
 ## Binary Modules
 
