@@ -17,7 +17,7 @@ SF.RegisterLibrary("http")
 
 local headerWhitelist = SF.StringRestrictor(false)
 -- Feel free to pull-request if you need something
-for _, v in ipairs{"accept", "accept-language", "accept-encoding", "authorization", "content-type", "content-length", "x-goog-api-key", "x-api-key", "anthropic-version"} do
+for _, v in ipairs{"accept", "accept-language", "accept-encoding", "authorization", "content-type", "content-length", "x-goog-api-key", "x-api-key", "anthropic-version", "anthropic-beta", "openai-beta", "openai-organization", "openai-project", "api-key", "xi-api-key", "x-session-id", "retry-after"} do
 	headerWhitelist:addWhitelistEntry(string.PatternSafe(v))
 end
 
@@ -177,7 +177,7 @@ local VALID_METHODS = {
 -- @param table? parameters KeyValue table for URL parameters. This is only applicable to the following request methods: GET, POST (sent in body, so if body is set, parameters are ignored), and HEAD
 -- @param string? type Content type for body. (Default: "text/plain; charset=utf-8")
 -- @param table? headers KeyValue table for headers
--- @param number? timeout The timeout for the connection. Clamped between [0.1, 300]. (Default: 60)
+-- @param number? timeout The timeout for the connection. Clamped between [1, 3600]. (Default: 60)
 function http_library.request(url, method, success, failed, body, parameters, type, headers, timeout)
 	checkluatype(url, TYPE_STRING)
 	checkpermission(instance, url, "http.request")
@@ -200,7 +200,7 @@ function http_library.request(url, method, success, failed, body, parameters, ty
 
 	if timeout ~= nil then
 		checkluatype(timeout, TYPE_NUMBER)
-		request.timeout = math.Clamp(timeout, 0.1, 300)
+		request.timeout = math.Clamp(timeout, 1, 3600)
 	end
 
 	if body ~= nil then
